@@ -500,6 +500,9 @@
     $('#app-shell').hidden = true;
     $('#student-shell').hidden = true;
     $('#auth-screen').hidden = false;
+    $('#auth-username').value = '';
+    $('#auth-password').value = '';
+    $('#auth-confirm').value = '';
     $('#auth-title').textContent = needsSetup ? 'Set up your admin account' : 'Sign in';
     $('#auth-copy').textContent = needsSetup
       ? 'Create the first administrator for this attendance system.'
@@ -520,7 +523,7 @@
     $('#auth-confirm').required = creatingAdmin;
     $('#auth-confirm').disabled = !creatingAdmin;
     $('#auth-password').setAttribute('minlength', creatingAdmin ? '10' : '1');
-    $('#auth-password').autocomplete = creatingAdmin ? 'new-password' : 'current-password';
+    $('#auth-password').autocomplete = creatingAdmin ? 'new-password' : 'off';
     $('#auth-error').textContent = '';
     $('#auth-form').onsubmit = async (event) => {
       event.preventDefault();
