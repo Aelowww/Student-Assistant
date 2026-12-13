@@ -2025,22 +2025,6 @@ tbody tr:hover {
   border-radius: 8px;
 }
 
-.auth-switch {
-  display: block;
-  margin: 14px auto 0;
-  border: 0;
-  background: transparent;
-  color: var(--blue);
-  font: 600 11px Manrope,sans-serif;
-  cursor: pointer;
-}
-
-.auth-switch:focus-visible {
-  outline: 3px solid #4169e155;
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-
 .approval-note {
   color: #8b5b13;
   background: #fff7e5;
@@ -2049,26 +2033,6 @@ tbody tr:hover {
   padding: 9px 11px;
   font-size: 11px;
   line-height: 1.5;
-}
-
-.auth-card #register-fields {
-  display: grid;
-  gap: 8px;
-}
-
-.auth-switch {
-  display: block;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: #4b63b5;
-  font: 600 11px 'DM Sans',sans-serif;
-  padding: 14px 0 0;
-  cursor: pointer;
-}
-
-.auth-switch:hover {
-  text-decoration: underline;
 }
 
 .student-shell[hidden] {
@@ -2356,10 +2320,6 @@ tbody tr:hover {
 
 }
 
-.auth-card #register-fields[hidden] {
-  display: none;
-}
-
 .auth-screen {
   min-height: 100vh;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -2542,16 +2502,8 @@ tbody tr:hover {
   gap: 13px 14px;
 }
 
-.auth-register-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .auth-account-grid {
   grid-template-columns: 1fr;
-}
-
-.auth-register-grid {
-  margin-bottom: 1px;
 }
 
 .auth-field {
@@ -2560,11 +2512,11 @@ tbody tr:hover {
   gap: 6px;
 }
 
-.auth-field[hidden], #register-fields[hidden] {
+.auth-field[hidden] {
   display: none;
 }
 
-.auth-hint[hidden], .auth-screen .auth-switch[hidden] {
+.auth-hint[hidden] {
   display: none;
 }
 
@@ -2615,18 +2567,6 @@ tbody tr:hover {
   color: #8b858a;
   font-size: 11px;
   line-height: 1.5;
-}
-
-.auth-switch {
-  width: 100%;
-  margin-top: 7px;
-  padding: 9px 0;
-  color: #a91f34;
-  font: 600 13px 'DM Sans', sans-serif;
-}
-
-.auth-switch:hover {
-  text-decoration: underline;
 }
 
 @media (max-width:900px) {
@@ -2754,11 +2694,7 @@ tbody tr:hover {
     border-radius: 0;
   }
 
-  .auth-register-grid, .auth-account-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .auth-screen.is-registering .auth-account-grid {
+  .auth-account-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2865,16 +2801,8 @@ tbody tr:hover {
   background: #3458ca;
 }
 
-.auth-switch {
-  color: #365ed4;
-}
-
 .auth-card .auth-hint {
   color: #73809a;
-}
-
-.auth-full-width {
-  grid-column: 1 / -1;
 }
 
 .password-requirement {

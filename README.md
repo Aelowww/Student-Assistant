@@ -9,7 +9,7 @@ A localhost PHP and MySQL attendance application for managing student assistants
 | Layer | Files | Responsibility |
 | --- | --- | --- |
 | Presentation | `index.html`, `styles.css`, `app.js`, `api.php` | Render the interface, collect input, check session/role/CSRF at the controller, and return JSON. `api.php` does not contain SQL. |
-| Business logic | `services/AuthService.php`, `services/RegistrationService.php`, `services/AttendanceService.php` | Validate data, enforce roles, authenticate accounts, compute attendance status, and prepare reports. Services do not run SQL or start transactions. |
+| Business logic | `services/AuthService.php`, `services/AttendanceService.php` | Validate data, enforce roles, authenticate accounts, compute attendance status, and prepare reports. Services do not run SQL or start transactions. |
 | Data access | `data/*Repository.php` | Run prepared SQL queries. Repositories own database transactions. |
 | Database | `database.sql` | Define the MySQL database, tables, constraints, and relationships. |
 
@@ -21,11 +21,11 @@ A localhost PHP and MySQL attendance application for managing student assistants
 2. Start Apache and MySQL/MariaDB in the server control panel.
 3. Open phpMyAdmin, choose **Import**, and import `database.sql`.
 4. Open `http://localhost/ITPC9/`. On first use, create the administrator account. There is no default username or password.
-5. Students can select **New here? Create an account** and register with their full name, username, and password. New accounts are student-assistant accounts and remain pending until an administrator completes their student details and activates them on the Assistants page.
+5. Sign in as the administrator. On the Assistants page, select **Add assistant** and enter the student's details. You can create a student login there by filling in the login username and temporary password fields.
 
 The default connection is `127.0.0.1`, database `student_assistant_dtr`, user `root`, and a blank password. Set `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS` in the PHP environment if your local MySQL/MariaDB setup differs.
 
-Public registration creates only `student_assistant` accounts and is enabled after first-run admin setup. It creates a pending (`Inactive`) assistant record with a generated temporary student number; an administrator completes the student number, course, and year level while reviewing the account. Only the initial setup flow creates the administrator account. Student accounts see their own My DTR page and cannot use timekeeping until activated.
+There is no public registration. Only an administrator can create student assistant records and optional linked `student_assistant` login accounts from the Assistants page. Only first-run setup creates the administrator account. Student accounts see their own My DTR page and cannot use timekeeping until the administrator activates the assistant record.
 
 ## Attendance rules
 

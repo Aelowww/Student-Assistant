@@ -6,41 +6,6 @@ require_once __DIR__ . '/../config/database.php';
 
 final class AssistantRepository
 {
-    // Creates a student login and pending assistant record atomically.
-    public function registerStudentAssistant(array $registration): int
-    {
-        $pdo = db();
-        $pdo->beginTransaction();
-        try {
-            $userQuery = $pdo->prepare(
-                "INSERT INTO users (username, password_hash, role)
-                 VALUES (?, ?, 'student_assistant')"
-            );
-            $userQuery->execute([$registration['username'], $registration['passwordHash']]);
-            $userId = (int) $pdo->lastInsertId();
-            $studentNo = 'REG' . str_pad((string) $userId, 10, '0', STR_PAD_LEFT);
-            $assistantQuery = $pdo->prepare(
-                "INSERT INTO student_assistants
-                 (user_id, student_no, first_name, last_name, course, year_level, status)
-                 VALUES (?, ?, ?, ?, 'Pending', 1, 'Inactive')"
-            );
-            $assistantQuery->execute([
-                $userId,
-                $studentNo,
-                $registration['first'],
-                $registration['last'],
-            ]);
-
-            $pdo->commit();
-            return $userId;
-        } catch (Throwable $error) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            throw $error;
-        }
-    }
-
     // Lists assistants, optionally limited to one signed-in student.
     public function all(?int $userId = null): array
     {

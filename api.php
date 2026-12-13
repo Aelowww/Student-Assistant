@@ -5,7 +5,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/bootstrap.php';
 require_once __DIR__ . '/services/AuthService.php';
 require_once __DIR__ . '/services/AttendanceService.php';
-require_once __DIR__ . '/services/RegistrationService.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -104,18 +103,6 @@ try {
                 (string) ($input['password'] ?? '')
             );
         }
-        session_regenerate_id(true);
-        $_SESSION['user'] = $actor;
-        $_SESSION['csrf'] = bin2hex(random_bytes(32));
-        respond(['ok' => true, 'user' => $actor, 'csrf' => $_SESSION['csrf']]);
-    }
-
-    if ($method === 'POST' && $action === 'register') {
-        requireCsrf();
-        if ($auth->bootstrap()['needsSetup']) {
-            respond(['error' => 'The administrator must complete first-run setup before student registration is available.'], 403);
-        }
-        $actor = (new RegistrationService())->registerStudentAssistant($input);
         session_regenerate_id(true);
         $_SESSION['user'] = $actor;
         $_SESSION['csrf'] = bin2hex(random_bytes(32));

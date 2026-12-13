@@ -74,9 +74,6 @@
       <h1 id="auth-title">Sign in</h1>
       <p class="auth-copy" id="auth-copy">Enter your username and password to continue.</p>
       <form id="auth-form" novalidate>
-        <div class="auth-fields auth-register-grid" id="register-fields" hidden>
-          <div class="auth-field auth-full-width"><label for="auth-full-name">Full name</label><input id="auth-full-name" name="fullName" autocomplete="name" maxlength="101"></div>
-        </div>
         <div class="auth-fields auth-account-grid">
           <div class="auth-field"><label for="auth-username">Username</label><input id="auth-username" name="username" autocomplete="username" required></div>
           <div class="auth-field"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required><small class="password-requirement" id="password-requirement" hidden>Use at least 10 characters.</small></div>
@@ -85,8 +82,7 @@
         <div class="auth-error" id="auth-error" role="alert" aria-live="polite"></div>
         <button class="button button-primary" id="auth-submit" type="submit">Sign in</button>
       </form>
-      <small class="auth-hint" id="auth-hint">Sign in with your registered username and password.</small>
-      <button class="auth-switch" id="auth-switch" type="button">New here? Create an account</button>
+      <small class="auth-hint" id="auth-hint">Need an account? Contact your system administrator.</small>
     </div>
   </div>
 </section>

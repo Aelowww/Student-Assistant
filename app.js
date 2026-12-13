@@ -505,41 +505,22 @@
       ? 'Create the first administrator for this attendance system.'
       : 'Enter your username and password to continue.';
     $('#auth-eyebrow').textContent = needsSetup ? 'FIRST-TIME SETUP' : 'ACCOUNT ACCESS';
-    if (needsSetup) {
-      authMode = 'setup';
-    } else if (authMode === 'setup') {
-      authMode = 'login';
-    }
-    const isRegistering = authMode === 'register' && !needsSetup;
+    authMode = needsSetup ? 'setup' : 'login';
     const creatingAdmin = authMode === 'setup';
-    $('#auth-screen').classList.toggle('is-registering', isRegistering);
     $('#password-requirement').hidden = true;
-    $('#register-fields').hidden = !isRegistering;
-    $('#register-fields').querySelectorAll('input').forEach((input) => {
-      input.required = isRegistering;
-    });
-    $('#auth-title').textContent = creatingAdmin ? 'Set up your admin account' : isRegistering ? 'Create a student account' : 'Sign in';
+    $('#auth-title').textContent = creatingAdmin ? 'Set up your admin account' : 'Sign in';
     $('#auth-copy').textContent = creatingAdmin
       ? 'Create the first administrator for this attendance system.'
-      : isRegistering
-        ? 'Create an account to access your student assistant DTR.'
-        : 'Enter your username and password to continue.';
-    $('#auth-submit').innerHTML = `${creatingAdmin ? 'Create admin account' : isRegistering ? 'Register' : 'Sign in'} ${icon('chevron')}`;
-    $('#auth-hint').textContent = isRegistering
-      ? 'An administrator will add your student details and activate your account.'
-      : creatingAdmin
-        ? 'Use a password with at least 10 characters.'
-        : 'Sign in with your registered username and password.';
-    $('#auth-hint').hidden = !isRegistering && !creatingAdmin;
-    $('#auth-confirm-wrap').hidden = !(creatingAdmin || isRegistering);
-    $('#auth-confirm').required = creatingAdmin || isRegistering;
-    $('#auth-confirm').disabled = !(creatingAdmin || isRegistering);
-    $('#auth-password').setAttribute('minlength', creatingAdmin || isRegistering ? '10' : '1');
-    $('#auth-password').autocomplete = creatingAdmin || isRegistering ? 'new-password' : 'current-password';
-    $('#auth-switch').hidden = creatingAdmin;
-    $('#auth-switch').textContent = isRegistering
-      ? 'Already have an account? Log in'
-      : 'New here? Create an account';
+      : 'Enter your username and password to continue.';
+    $('#auth-submit').innerHTML = `${creatingAdmin ? 'Create admin account' : 'Sign in'} ${icon('chevron')}`;
+    $('#auth-hint').textContent = creatingAdmin
+      ? 'Use a password with at least 10 characters.'
+      : 'Need an account? Contact your system administrator.';
+    $('#auth-confirm-wrap').hidden = !creatingAdmin;
+    $('#auth-confirm').required = creatingAdmin;
+    $('#auth-confirm').disabled = !creatingAdmin;
+    $('#auth-password').setAttribute('minlength', creatingAdmin ? '10' : '1');
+    $('#auth-password').autocomplete = creatingAdmin ? 'new-password' : 'current-password';
     $('#auth-error').textContent = '';
     $('#auth-form').onsubmit = async (event) => {
       event.preventDefault();
@@ -547,10 +528,7 @@
       const username = $('#auth-username').value.trim();
       const password = $('#auth-password').value;
       const requiredSelectors = ['#auth-username', '#auth-password'];
-      if (isRegistering) {
-        requiredSelectors.unshift('#auth-full-name');
-      }
-      if (creatingAdmin || isRegistering) {
+      if (creatingAdmin) {
         requiredSelectors.push('#auth-confirm');
       }
       const missingField = requiredSelectors.find((selector) => {
@@ -564,18 +542,18 @@
         $(missingField).focus();
         return;
       }
-      if ((creatingAdmin || isRegistering) && password.length < 10) {
+      if (creatingAdmin && password.length < 10) {
         $('#auth-error').textContent = 'Use a password with at least 10 characters.';
         $('#auth-password').focus();
         return;
       }
-      if ((creatingAdmin || isRegistering) && password !== $('#auth-confirm').value) {
+      if (creatingAdmin && password !== $('#auth-confirm').value) {
         $('#auth-error').textContent = 'The passwords do not match.';
         return;
       }
       try {
         const values = Object.fromEntries(new FormData($('#auth-form')).entries());
-        const result = await request(creatingAdmin ? 'setup' : isRegistering ? 'register' : 'login', {
+        const result = await request(creatingAdmin ? 'setup' : 'login', {
           method: 'POST',
           body: { ...values, username, password },
         });
@@ -828,17 +806,12 @@
     $('#student-logout').addEventListener('click', logout);
     $('#student-clock-in').addEventListener('click', clockIn);
     $('#student-clock-out').addEventListener('click', clockOut);
-    $('#auth-switch').addEventListener('click', () => {
-      authMode = authMode === 'register' ? 'login' : 'register';
-      $('#auth-form').reset();
-      showAuth(false);
-    });
     $('#auth-password').addEventListener('focus', () => {
-      $('#password-requirement').hidden = authMode !== 'register';
+      $('#password-requirement').hidden = authMode !== 'setup';
     });
     $('#auth-password').addEventListener('input', () => {
       const hint = $('#password-requirement');
-      if (authMode === 'register' && document.activeElement === $('#auth-password')) {
+      if (authMode === 'setup' && document.activeElement === $('#auth-password')) {
         hint.hidden = false;
         hint.textContent = $('#auth-password').value.length >= 10
           ? 'Password meets the 10-character minimum.'
