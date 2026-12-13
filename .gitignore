@@ -1,0 +1,8 @@
+# Layer: Project configuration.
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.runtime-sessions/
