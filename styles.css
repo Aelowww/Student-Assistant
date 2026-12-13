@@ -1406,14 +1406,6 @@ tbody tr:last-child td {
   letter-spacing: 2px;
 }
 
-.auth-decor strong {
-  display: block;
-  font: 800 clamp(48px,7vw,91px)/.99 Manrope,sans-serif;
-  letter-spacing: -6px;
-  margin: 15px 0;
-  color: #14254b;
-}
-
 .auth-decor p {
   font-size: 13px;
   line-height: 1.8;
@@ -2017,10 +2009,6 @@ tbody tr:hover {
   border-left-color: #dbe2ef;
 }
 
-.auth-decor strong {
-  color: #162747;
-}
-
 .auth-card form input {
   border-radius: 8px;
 }
@@ -2442,7 +2430,10 @@ tbody tr:hover {
 
 .auth-benefit strong {
   color: #fff;
-  font-size: 13px;
+  font: 700 13px 'DM Sans',sans-serif;
+  letter-spacing: normal;
+  line-height: 1.35;
+  margin: 0;
 }
 
 .auth-benefit small {
